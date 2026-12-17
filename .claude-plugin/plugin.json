@@ -1,6 +1,6 @@
 {
   "name": "monocle",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Colorful Claude Code replies, with mermaid diagrams and images drawn as real pixels in kitty.",
   "author": {
     "name": "Dimitrios Milonopoulos",
@@ -68,6 +68,12 @@
       "title": "Big headings",
       "description": "In kitty and Ghostty (not under tmux), draw # and ## headings as larger text, three and two rows tall, in your terminal's bold font, rendered by ImageMagick (magick on your PATH). Big headings can't be selected as text; the reply's copy button still has them. Off, or without ImageMagick, headings stay one row.",
       "default": true
+    },
+    "pasteImages": {
+      "type": "boolean",
+      "title": "Pasted images",
+      "description": "In kitty and Ghostty (not under tmux), show the images you paste under the prompt that carried them, and click one to zoom in kitty. Off by default: turn it on if your Claude Code shows only [Image #1].",
+      "default": false
     },
     "tableStyle": {
       "type": "string",

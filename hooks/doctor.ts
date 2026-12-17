@@ -14,6 +14,7 @@ export type Facts = {
   kittyRemote: boolean | null
   ratex: string | null
   latex: boolean
+  pastes: boolean
 }
 
 type Row = { feature: string; ok: boolean; status: string; fix?: string }
@@ -49,12 +50,14 @@ const rows = (f: Facts): Row[] => {
       : !f.fcMatch
         ? { feature: 'Big headings', ok: false, status: 'fc-match not found', fix: install(f.platform, '`brew install fontconfig`', '`sudo apt install fontconfig` or `sudo pacman -S fontconfig`') }
         : { feature: 'Big headings', ok: !!f.font, status: f.font ? `${f.magick}, ${f.font}` : 'no bold monospace font found', ...(f.font ? {} : { fix: 'install a monospace font with a bold face' }) },
-    {
-      feature: 'Pasted images',
-      ok: true,
-      status: f.magick ? 'PNG, JPEG, GIF and WebP' : 'PNG only',
-      ...(f.magick ? {} : { fix: 'ImageMagick, as for big headings, shows other formats' }),
-    },
+    !f.pastes
+      ? { feature: 'Pasted images', ok: false, status: 'off', fix: 'set `pasteImages` to `true` in `/config`' }
+      : {
+          feature: 'Pasted images',
+          ok: true,
+          status: f.magick ? 'PNG, JPEG, GIF and WebP' : 'PNG only',
+          ...(f.magick ? {} : { fix: 'ImageMagick, as for big headings, shows other formats' }),
+        },
     f.background
       ? { feature: 'Click to zoom', ok: false, status: 'not in a background session' }
       : f.kittyRemote === null

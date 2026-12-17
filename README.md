@@ -22,7 +22,7 @@
 ## What it does
 
 - Claude Code prints mermaid as source, tables as pipes and tool calls as walls of text. monocle draws them.
-- In kitty and Ghostty you get real pixels: every mermaid diagram type as an image, big `#` and `##` headings in your terminal's font, the images you paste under your prompt, and optional LaTeX math.
+- In kitty and Ghostty you get real pixels: every mermaid diagram type as an image, big `#` and `##` headings in your terminal's font, and optional LaTeX math and previews of the images you paste.
 - Everywhere else, colored text art: flowcharts, sequence diagrams and charts, colored tables and code, and quiet one-line tool rows.
 - 15 palettes, `mono`, and `ansi`, which follows your terminal's theme as you switch it.
 - No network calls, nothing installed for you. Turn it off in `/plugin` and Claude Code's own renderer comes back.
@@ -60,7 +60,7 @@ monocle installs nothing. It uses a program only if it finds it on your `PATH`, 
 | Colors, tables, code, text-art diagrams, tool rows | any | nothing |
 | Mermaid diagrams as images | kitty or Ghostty | `mmdc` (mermaid-cli) and Chrome or Chromium |
 | Big `#` and `##` headings | kitty or Ghostty | ImageMagick and `fc-match` (fontconfig) |
-| Pasted images under the prompt | kitty or Ghostty | nothing for PNG; ImageMagick for JPEG, GIF and WebP |
+| Pasted images under the prompt (`pasteImages`, off by default) | kitty or Ghostty | nothing for PNG; ImageMagick for JPEG, GIF and WebP |
 | Click a diagram or image to zoom | kitty | kitty remote control on |
 | `ansi` colors in diagrams and headings | kitty or Ghostty | kitty: remote control on |
 | LaTeX math as images | kitty or Ghostty | RaTeX's `ratex-render`, and `latex` set to `true` |
@@ -75,9 +75,7 @@ Images never show inside tmux, which doesn't pass them through.
 - **Diagrams:** every mermaid type renders with `mmdc` in the theme's colors, including pie, gantt, mindmap, timeline and git graphs. A diagram shows as text art first and turns into an image about two seconds later.
 - **Zoom:** in kitty, click a diagram or press `⤢ zoom` to open it full screen, rendered at twice the resolution. Enter closes it.
 - **Big headings:** `#` and `##` draw three and two rows tall in your terminal's bold font.
-- **Pasted images** show under the prompt that carried them instead of only `[Image #1]`.
-
-![A pasted image shown under the prompt that carried it](docs/paste.png)
+- **Pasted images** can show under the prompt that carried them: set `pasteImages` to `true`.
 
 ## Everything else it draws
 
@@ -128,6 +126,7 @@ Everything else is a row in `/config`, or a key in `~/.claude/settings.json`, fo
 | `toolOutput` | `full`, `quiet` | `full` |
 | `clock` | `off`, `24h`, `12h` | `off` |
 | `mermaidImages`, `headingImages` | `true`, `false` | `true` |
+| `pasteImages` | `true`, `false` | `false` |
 | `latex` | `true`, `false` | `false` |
 
 Every option, and the 20 color slots you can override one by one, are in [docs/REFERENCE.md](docs/REFERENCE.md#options).

@@ -3,11 +3,15 @@ import { expect, test } from 'claude-code/testing'
 import type { Facts } from '../hooks/doctor'
 import { doctorText } from '../hooks/doctor'
 
-const READY: Facts = { platform: 'linux', terminal: 'kitty', tmux: false, forced: false, background: false, mmdc: '/usr/bin/mmdc', browser: '/usr/bin/chromium', magick: 'magick', fcMatch: '/usr/bin/fc-match', font: '/fonts/JB-Bold.ttf', kittyRemote: true, ratex: null, latex: false }
+const READY: Facts = { platform: 'linux', terminal: 'kitty', tmux: false, forced: false, background: false, mmdc: '/usr/bin/mmdc', browser: '/usr/bin/chromium', magick: 'magick', fcMatch: '/usr/bin/fc-match', font: '/fonts/JB-Bold.ttf', kittyRemote: true, ratex: null, latex: false, pastes: true }
 
 test('a ready machine shows every image feature ready', async () => {
   const text = doctorText(READY)
   for (const feature of ['Images in the terminal', 'Mermaid as images', 'Big headings', 'Pasted images', 'Click to zoom']) expect(text).toMatch(new RegExp(`\\| ${feature} \\| ✓`))
+})
+
+test('pasted images say how to turn them on while they are off', async () => {
+  expect(doctorText({ ...READY, pastes: false })).toContain('| Pasted images | ✗ off | set `pasteImages` to `true` in `/config` |')
 })
 
 test('missing tools get the install command for the platform', async () => {

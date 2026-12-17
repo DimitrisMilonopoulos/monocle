@@ -16,7 +16,7 @@ After installing anything, run `/reload` (or start a new session) so monocle che
 |---|---|---|
 | Mermaid diagrams as images | kitty or Ghostty | `mmdc` (mermaid-cli) and a Chrome or Chromium it can start |
 | Big `#` and `##` headings | kitty or Ghostty | ImageMagick (`magick`, or `convert` from ImageMagick 6) and `fc-match` (fontconfig) |
-| Pasted images under your prompt | kitty or Ghostty | none for PNG; ImageMagick for JPEG, GIF and WebP |
+| Pasted images under your prompt (`pasteImages`, off by default) | kitty or Ghostty | none for PNG; ImageMagick for JPEG, GIF and WebP |
 | Click a diagram or image to zoom | kitty | kitty remote control turned on |
 | `ansi` theme colors in diagrams and headings | kitty or Ghostty | kitty: remote control turned on |
 | LaTeX math as images | kitty or Ghostty | RaTeX's `ratex-render`, and `latex` set to `true` |

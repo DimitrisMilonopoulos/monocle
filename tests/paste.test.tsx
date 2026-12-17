@@ -51,7 +51,7 @@ const prompt = (text: string) => ({
   surface: 'terminal' as const,
 })
 
-test('a pasted image shows under the prompt that carried it', async ($, on) => {
+test('a pasted image shows under the prompt that carried it', { options: { pasteImages: true } }, async ($, on) => {
   mock.env(on, KITTY)
   const clock = mock.clock(on)
   world(on, [pasted('[Image #1] what is this?', [{ media_type: 'image/png', data: PNG_800x400 }])])
@@ -68,7 +68,21 @@ test('a pasted image shows under the prompt that carried it', async ($, on) => {
   await ui.unmount()
 })
 
-test('a prompt drawn before its message reaches the session still gets its image', async ($, on) => {
+test('by default a pasted image is left to Claude Code', async ($, on) => {
+  mock.env(on, KITTY)
+  const clock = mock.clock(on)
+  world(on, [pasted('[Image #1] what is this?', [{ media_type: 'image/png', data: PNG_800x400 }])])
+  await started($, on)
+
+  const ui = await $.ui.mount(prompt('[Image #1] what is this?'))
+  await clock.settle()
+
+  expect(await ui.find({ type: 'Image' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /what is this/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a prompt drawn before its message reaches the session still gets its image', { options: { pasteImages: true } }, async ($, on) => {
   mock.env(on, KITTY)
   const clock = mock.clock(on)
   const messages: unknown[] = []
@@ -87,7 +101,7 @@ test('a prompt drawn before its message reaches the session still gets its image
   await ui.unmount()
 })
 
-test('a JPEG paste is converted to PNG with ImageMagick', async ($, on) => {
+test('a JPEG paste is converted to PNG with ImageMagick', { options: { pasteImages: true } }, async ($, on) => {
   mock.env(on, KITTY)
   const clock = mock.clock(on)
   const runs = world(on, [pasted('[Image #2]', [{ media_type: 'image/jpeg', data: JPEG }])])
@@ -104,7 +118,7 @@ test('a JPEG paste is converted to PNG with ImageMagick', async ($, on) => {
   await ui.unmount()
 })
 
-test('clicking a pasted image opens it full screen in a kitty overlay', async ($, on) => {
+test('clicking a pasted image opens it full screen in a kitty overlay', { options: { pasteImages: true } }, async ($, on) => {
   mock.env(on, KITTY)
   const clock = mock.clock(on)
   const runs = world(on, [pasted('[Image #1]', [{ media_type: 'image/png', data: PNG_800x400 }])])
@@ -126,7 +140,7 @@ test('clicking a pasted image opens it full screen in a kitty overlay', async ($
   await ui.unmount()
 })
 
-test('under tmux no image is drawn', async ($, on) => {
+test('under tmux no image is drawn', { options: { pasteImages: true } }, async ($, on) => {
   mock.env(on, { ...KITTY, TMUX: '/tmp/tmux-1/default,1,0' })
   const clock = mock.clock(on)
   world(on, [pasted('[Image #1]', [{ media_type: 'image/png', data: PNG_800x400 }])])

@@ -33,6 +33,7 @@ export type Style = {
   mermaid: boolean
   mermaidImages: boolean
   headingImages: boolean
+  pasteImages: boolean
   mermaidAscii: boolean
   copyButtons: boolean
   htmlCopy: ClipboardBackend | null
@@ -88,6 +89,7 @@ export const resolveStyle = (options: PluginOptions): Style => {
     mermaid: options.mermaid !== false,
     mermaidImages: options.mermaid !== false && options.mermaidImages !== false,
     headingImages: options.headingImages !== false,
+    pasteImages: options.pasteImages === true,
     mermaidAscii: options.mermaidAscii === true,
     copyButtons: options.copyButtons !== false,
     diffHighlight: options.diffHighlight !== false,

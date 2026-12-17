@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.21.0] - 2026-12-17
+
+### Changed
+
+- monocle no longer draws the images you paste under your prompt by default. Set the new `pasteImages` option to `true` to bring them back.
+
 ## [0.20.0] - 2026-11-20
 
 ### Added

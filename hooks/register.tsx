@@ -306,6 +306,7 @@ const doctorFacts = async ($: EngineInterface, style: Style): Promise<Facts> => 
     kittyRemote: host === 'kitty' ? !!(await $.env.get('KITTY_LISTEN_ON')) : null,
     ratex,
     latex: style.latex,
+    pastes: style.pasteImages,
   }
 }
 
@@ -917,7 +918,7 @@ export const register: Register = (on, options) => {
       : renderUserPrompt($.ui.resolve(e), fit(e.viewport), e.props.text, columnsOf(e.viewport), time)
     const el = $.ui.resolve(e)
     style.zoomLoad = await read($, zoomLoad)
-    const pasted = e.surface === 'terminal' && style.images ? drawPreviews($, el, style, await previewsOf($, e.props.text), columnsOf(e.viewport)) : null
+    const pasted = e.surface === 'terminal' && style.images && style.pasteImages ? drawPreviews($, el, style, await previewsOf($, e.props.text), columnsOf(e.viewport)) : null
     return pasted ? <el.Box flexDirection="column" rowGap={1}>{prompt}{pasted}</el.Box> : prompt
   })
 
